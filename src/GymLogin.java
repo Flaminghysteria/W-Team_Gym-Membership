@@ -32,7 +32,7 @@ public class GymLogin extends JFrame {
                 Admin admin = new Admin();
                 if (password.equals(admin.getPassword())) {
                     JOptionPane.showMessageDialog(this, "Welcome, Admin!");
-                    new AdminProfile1st().setVisible(true);
+                    new AdminProfile().setVisible(true);
                     dispose();
                 } else {
                     new ErrorHandler(this).JOptionPaneError(
