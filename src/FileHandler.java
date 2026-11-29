@@ -90,4 +90,50 @@ public class FileHandler {
         }
         return true;
     }
+
+    public static void plansFileCreator() {
+        File file = new File("plans.txt");
+        try {
+            if (!file.exists()) {
+                file.createNewFile();
+                try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
+                    bw.write("Monthly|1500.0\n");
+                    bw.write("Quarterly|4000.0\n");
+                    bw.write("Yearly|14000.0\n");
+                }
+            }
+        } catch (IOException e) {
+            new ErrorHandler(null).JOptionPaneError("Could not create plans.txt: " + e.getMessage());
+        }
+    }
+
+    public static void savePlans(ArrayList<MembershipPlan> plans) {
+        plansFileCreator();
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("plans.txt", false))) { // false overwrites with the latest list
+            for (MembershipPlan plan : plans) {
+                bw.write(plan.getPlanName() + "|" + plan.getFee());
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            new ErrorHandler(null).JOptionPaneError("Error saving plans: " + e.getMessage());
+        }
+    }
+
+    public static ArrayList<MembershipPlan> loadPlans() {
+        plansFileCreator();
+        ArrayList<MembershipPlan> plans = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("plans.txt"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.trim().isEmpty()) continue;
+                String[] parts = line.split("\\|");
+                if (parts.length >= 2) {
+                    plans.add(new MembershipPlan(parts[0], Double.parseDouble(parts[1])));
+                }
+            }
+        } catch (IOException e) {
+            new ErrorHandler(null).JOptionPaneError("Error loading plans: " + e.getMessage());
+        }
+        return plans;
+    }
 }

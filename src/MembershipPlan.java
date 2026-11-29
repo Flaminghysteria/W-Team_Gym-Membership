@@ -13,11 +13,12 @@ public class MembershipPlan {
         }
 
         public void renewPlan(double newFee, int extraMonths) {
-
+            this.fee = newFee;
         }
 
         public void cancelPlan() {
-
+            this.planName = "";
+            this.fee = 0.0;
         }
 
         public String getPlanName() {
@@ -27,4 +28,7 @@ public class MembershipPlan {
         public double getFee() {
             return fee;
         }
+
+
+        public void setFee(double fee) {this.fee = fee;}
 }

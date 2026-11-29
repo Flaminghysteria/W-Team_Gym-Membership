@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Admin extends User{
 
     public Admin(){
@@ -9,12 +11,43 @@ public class Admin extends User{
     }
 
 
-    public void manageMembers() {
-
+    public ArrayList<User> manageMembers() {
+        return FileHandler.loadUsers();
     }
 
-    public void managePlans() {
+    public void managePlans(ArrayList<MembershipPlan> plans, String action, String planName, double fee) {
+        if (plans == null || planName == null || planName.trim().isEmpty()) {
+            return;
+        }
 
+        if (action.equalsIgnoreCase("add")) {
+            for (MembershipPlan p : plans) {
+                if (p.getPlanName().equalsIgnoreCase(planName)) {
+                    return; // Plan already exists
+                }
+            }
+            plans.add(new MembershipPlan(planName, fee));
+            return;
+        }
+
+        if (action.equalsIgnoreCase("update")) {
+            for (MembershipPlan p : plans) {
+                if (p.getPlanName().equalsIgnoreCase(planName)) {
+                    p.setFee(fee);
+                    return;
+                }
+            }
+            return;
+        }
+
+        if (action.equalsIgnoreCase("remove")) {
+            for (int i = 0; i < plans.size(); i++) {
+                if (plans.get(i).getPlanName().equalsIgnoreCase(planName)) {
+                    plans.remove(i);
+                    return;
+                }
+            }
+        }
     }
 
     public void manageSessions() {
