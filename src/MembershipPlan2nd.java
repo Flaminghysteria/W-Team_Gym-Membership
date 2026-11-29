@@ -57,7 +57,11 @@ public class MembershipPlan2nd extends JFrame {
                 JOptionPane.INFORMATION_MESSAGE
         );
         // TODO: Connect to MembershipPlan / Dashboard / Signup flow as needed
-        new MembershipPlanPage(hasTrainer).setVisible(true);
+        if (hasTrainer) {
+            new ChooseYourTrainer().setVisible(true);
+        } else {
+            new PaymentForm().setVisible(true);
+        }
         dispose();
     }
 

@@ -1,6 +1,6 @@
 import javax.swing.*;
 
-public class MemberDetails {
+public class MemberDetails extends JFrame {
     private JPanel detailsPanel;
     private JLabel memberNameLabel;
     private JTextField quarterlyPlanWTrainerTextField;
@@ -8,6 +8,13 @@ public class MemberDetails {
     private JButton viewPaymentHistoryButton;
 
     public MemberDetails(String memberName, String plan, String dueDate) {
+
+        setTitle("Member Details");
+        setContentPane(detailsPanel);
+        setSize(380, 450);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+
         if (memberNameLabel != null && memberName != null) {
             memberNameLabel.setText(memberName);
         }
@@ -18,14 +25,14 @@ public class MemberDetails {
             dueDateField.setText(dueDate);
         }
 
+        // Added connection to PaymentHistory
         if (viewPaymentHistoryButton != null) {
-            viewPaymentHistoryButton.addActionListener(e ->
-                    JOptionPane.showMessageDialog(
-                            detailsPanel,
-                            "Viewing payment history for " + (memberName != null ? memberName : "Member")
-                    )
-            );
+            viewPaymentHistoryButton.addActionListener(e -> {
+                new PaymentHistory(memberName, null, null).setVisible(true);
+                dispose();
+            });
         }
+
     }
 
     public JPanel getDetailsPanel() {
@@ -34,17 +41,11 @@ public class MemberDetails {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Member Details Test");
-            MemberDetails view = new MemberDetails(
+            new MemberDetails(
                     "Jay",
                     "Quarterly Plan w/ Trainer",
                     "due November 28, 2026"
-            );
-            frame.setContentPane(view.getDetailsPanel());
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(380, 450);
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
+            ).setVisible(true);
         });
     }
 }

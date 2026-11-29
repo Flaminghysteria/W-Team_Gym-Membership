@@ -1,6 +1,6 @@
 import javax.swing.*;
 
-public class TrainerList {
+public class TrainerList extends JFrame {
     private JPanel trainerListPanel; // Set root JPanel's "field name" in TrainerList.form to trainerListPanel
     private JLabel adminEmailLabel;  // Optional: set "field name" in .form to match
     private JLabel listOfTrainersLabel; // Optional: set "field name" in .form to match
@@ -9,20 +9,32 @@ public class TrainerList {
     private JButton papartButton;
 
     public TrainerList() {
+
+        setTitle("List of Trainers");
+        setContentPane(trainerListPanel);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setSize(400, 500);
+        setLocationRelativeTo(null);
+
         if (jarvisButton != null) {
-            jarvisButton.addActionListener(e ->
-                    JOptionPane.showMessageDialog(trainerListPanel, "Selected trainer: Jarvis")
-            );
+            jarvisButton.addActionListener(e -> {
+                new TrainerDetails("Jarvis", null, null).setVisible(true);
+                dispose();
+            });
         }
+
         if (harveyButton != null) {
-            harveyButton.addActionListener(e ->
-                    JOptionPane.showMessageDialog(trainerListPanel, "Selected trainer: Harvey")
-            );
+            harveyButton.addActionListener(e -> {
+                new TrainerDetails("Harvey", "", "").setVisible(true);
+                dispose();
+            });
         }
+
         if (papartButton != null) {
-            papartButton.addActionListener(e ->
-                    JOptionPane.showMessageDialog(trainerListPanel, "Selected trainer: Papart")
-            );
+            papartButton.addActionListener(e -> {
+                new TrainerDetails("Papart", "", "").setVisible(true);
+                dispose();
+            });
         }
     }
 
@@ -32,13 +44,7 @@ public class TrainerList {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("List of Trainers");
-            TrainerList view = new TrainerList();
-            frame.setContentPane(view.getTrainerListPanel());
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(400, 500);
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
+            new TrainerList().setVisible(true);
         });
     }
 }
