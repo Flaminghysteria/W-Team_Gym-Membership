@@ -50,12 +50,21 @@ public class GymLogin extends JFrame {
                 JOptionPane.showMessageDialog(this,
                         "Welcome, " + username + "!");
 
-                new Dashboard().setVisible(true);
+                if (FileHandler.hasUserPaid(username)) {
+                    new Dashboard().setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "You don't have an active membership yet.\nPlease choose a plan to proceed.",
+                            "Membership Required",
+                            JOptionPane.INFORMATION_MESSAGE);
+
+                    // Send them to choose a plan, passing their username
+                    new MembershipPlan1st(username).setVisible(true);
+                }
                 dispose();
 
             } else {
-                new ErrorHandler(this).JOptionPaneError(
-                        "Invalid username or password.");
+                new ErrorHandler(this).JOptionPaneError("Invalid username or password.");
             }
         });
     }

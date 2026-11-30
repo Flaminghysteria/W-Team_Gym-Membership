@@ -55,7 +55,7 @@ public class SignupForm extends JFrame {
                 JOptionPane.showMessageDialog(this,
                         "Account created successfully!");
 
-                new MembershipPlan1st().setVisible(true);
+                new MembershipPlan1st(username).setVisible(true);
                 dispose();
 
             } else {

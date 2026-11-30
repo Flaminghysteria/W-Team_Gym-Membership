@@ -9,13 +9,21 @@ public class TrainerProfile extends JFrame {
     private JLabel trainerNameLabel;
 
     private final String trainerName;
+    private String username;
+    private String planName;
+    private double planPrice;
+    private static final double TRAINER_FEE = 800.0;
 
-    public TrainerProfile() {
-        this("Jarvis");
+    public TrainerProfile(){
+        this("Member", "Jarvis", "Monthly Pass", 1500.0);
     }
 
-    public TrainerProfile(String trainerName) {
+
+    public TrainerProfile(String username, String trainerName, String planName, double planPrice) {
+        this.username = username;
         this.trainerName = trainerName;
+        this.planName = planName;
+        this.planPrice = planPrice;
 
         setTitle("Trainer Profile");
         setContentPane(panel1);
@@ -23,13 +31,11 @@ public class TrainerProfile extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // Display the selected trainer's name
         trainerNameLabel.setText(trainerName);
 
-        // Display the selected trainer's description
         descriptionLabel.setText(getDescription(trainerName));
 
-        // Select button
+
         selectButton.addActionListener(e -> {
 
             int choice = JOptionPane.showConfirmDialog(
@@ -41,7 +47,8 @@ public class TrainerProfile extends JFrame {
             );
 
             if (choice == JOptionPane.YES_OPTION) {
-
+                String fullPlanDescription = planName + " + Trainer (" + trainerName + ")";
+                double totalAmount = planPrice + TRAINER_FEE;
                 JOptionPane.showMessageDialog(
                         panel1,
                         trainerName
@@ -49,7 +56,7 @@ public class TrainerProfile extends JFrame {
                         "Success",
                         JOptionPane.INFORMATION_MESSAGE
                 );
-                new PaymentForm().setVisible(true);
+                new PaymentForm(this.username, fullPlanDescription, totalAmount).setVisible(true);
                 dispose();
             }
         });
@@ -87,7 +94,7 @@ public class TrainerProfile extends JFrame {
         return "Trainer information not available.";
     }
 
-    // Allows another class to display this GUI form
+
     public JPanel getPanel() {
         return panel1;
     }

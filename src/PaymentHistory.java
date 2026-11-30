@@ -1,9 +1,10 @@
 import javax.swing.*;
+import java.util.ArrayList;
 
 public class PaymentHistory extends JFrame {
-    private JPanel historyPanel; // Set root JPanel's "field name" in PaymentHistory.form to historyPanel
-    private JLabel memberNameLabel; // Optional: set "field name" in .form if you want to update it dynamically
-    private JLabel titleLabel;      // Optional: set "field name" in .form if you want to update it dynamically
+    private JPanel historyPanel;
+    private JLabel memberNameLabel;
+    private JLabel titleLabel;
     private JLabel payment1;
     private JLabel payment2;
 
@@ -14,6 +15,12 @@ public class PaymentHistory extends JFrame {
         setSize(380, 450);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+
+        ArrayList<Payment> history = FileHandler.getPaymentsForUser("johndoe");
+
+        for (Payment p : history) {
+            System.out.println("Receipt #" + p.getPaymentId() + ": ₱" + p.getAmount() + " on " + p.getPaymentDate());
+        }
 
         if (memberNameLabel != null && memberName != null) {
             memberNameLabel.setText(memberName);

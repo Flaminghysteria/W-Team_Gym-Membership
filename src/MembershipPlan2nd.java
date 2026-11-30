@@ -9,8 +9,14 @@ public class MembershipPlan2nd extends JFrame {
     private JButton yearlyPassButton;
     private JLabel titleLabel;
     private boolean hasTrainer;
+    private String username;
 
-    public MembershipPlan2nd(boolean hasTrainer) {
+    public MembershipPlan2nd(boolean hasTrainer){
+        this("Member", hasTrainer);
+    }
+
+    public MembershipPlan2nd(String username, boolean hasTrainer) {
+        this.username = username;
         this.hasTrainer = hasTrainer;
         setTitle("Membership Plan");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -44,12 +50,12 @@ public class MembershipPlan2nd extends JFrame {
     }
 
     private void initListeners() {
-        monthlyPassButton.addActionListener((ActionEvent e) -> handleSelection("Monthly Pass"));
-        quarterlyPassButton.addActionListener((ActionEvent e) -> handleSelection("Quarterly Pass"));
-        yearlyPassButton.addActionListener((ActionEvent e) -> handleSelection("Yearly Pass"));
+        monthlyPassButton.addActionListener((ActionEvent e) -> handleSelection("Monthly Pass", 1500.0));
+        quarterlyPassButton.addActionListener((ActionEvent e) -> handleSelection("Quarterly Pass", 4000.0));
+        yearlyPassButton.addActionListener((ActionEvent e) -> handleSelection("Yearly Pass", 14000.0));
     }
 
-    private void handleSelection(String planName) {
+    private void handleSelection(String planName, double planPrice) {
         JOptionPane.showMessageDialog(
                 this,
                 "Selected plan: " + planName,
@@ -58,9 +64,9 @@ public class MembershipPlan2nd extends JFrame {
         );
         // TODO: Connect to MembershipPlan / Dashboard / Signup flow as needed
         if (hasTrainer) {
-            new ChooseYourTrainer().setVisible(true);
+            new ChooseYourTrainer(this.username ,planName, planPrice).setVisible(true);
         } else {
-            new PaymentForm().setVisible(true);
+            new PaymentForm(this.username ,planName, planPrice).setVisible(true);
         }
         dispose();
     }

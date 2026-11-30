@@ -95,7 +95,7 @@ public class FileHandler {
         File file = new File("plans.txt");
         try {
             if (!file.exists()) {
-                file.createNewFile();
+
                 try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
                     bw.write("Monthly|1500.0\n");
                     bw.write("Quarterly|4000.0\n");
@@ -135,5 +135,66 @@ public class FileHandler {
             new ErrorHandler(null).JOptionPaneError("Error loading plans: " + e.getMessage());
         }
         return plans;
+    }
+
+    public static boolean hasUserPaid(String username) {
+        File file = new File("payments.txt");
+        if (!file.exists()) return false;
+
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                if (parts.length >= 2 && parts[1].equalsIgnoreCase(username)) {
+                    return true;
+                }
+            }
+        } catch (IOException e) {
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean savePayment(Payment payment) {
+        File file = new File("payments.txt");
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file, true))) { // true = append
+            bw.write(payment.getPaymentId() + "|" +
+                    payment.getUsername() + "|" +
+                    payment.getPlanName() + "|" +
+                    payment.getAmount() + "|" +
+                    payment.getPaymentDate() + "|" +
+                    payment.getMethod());
+            bw.newLine();
+            return true;
+        } catch (IOException e) {
+            new ErrorHandler(null).JOptionPaneError("Failed to save payment: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static ArrayList<Payment> getPaymentsForUser(String targetUsername) {
+        ArrayList<Payment> userPayments = new ArrayList<>();
+        File file = new File("payments.txt");
+        if (!file.exists()) return userPayments;
+
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                if (parts.length >= 6 && parts[1].equalsIgnoreCase(targetUsername)) {
+                    int id = Integer.parseInt(parts[0]);
+                    String user = parts[1];
+                    String plan = parts[2];
+                    double amount = Double.parseDouble(parts[3]);
+                    String date = parts[4];
+                    String method = parts[5];
+
+                    userPayments.add(new Payment(id, user, plan, amount, method));
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return userPayments;
     }
 }

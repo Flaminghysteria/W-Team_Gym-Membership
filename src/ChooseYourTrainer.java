@@ -13,7 +13,17 @@ public class ChooseYourTrainer extends JFrame{
     private JPanel Trainer2;
     private JPanel Trainer3;
 
-    public ChooseYourTrainer() {
+    private String username;
+    private String planName;
+    private double planPrice;
+
+    public ChooseYourTrainer(){
+        this("Member", "Monthly Pass", 1500.0);
+    }
+    public ChooseYourTrainer(String username, String planName, double planPrice) {
+        this.username = username;
+        this.planName = planName;
+        this.planPrice = planPrice;
 
         setTitle("Choose Your Trainer");
         setContentPane(panelMain);
@@ -72,7 +82,7 @@ public class ChooseYourTrainer extends JFrame{
     }
 
     private void openTrainerProfile(String trainerName) {
-        new TrainerProfile(trainerName).setVisible(true);
+        new TrainerProfile(this.username, trainerName, planName, planPrice).setVisible(true);
         dispose();
     }
 

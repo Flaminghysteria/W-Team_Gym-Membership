@@ -1,20 +1,30 @@
-public class Payment extends Admin {
+import java.time.LocalDate;
+public class Payment {
     private int paymentId;
+    private String username;
+    private String planName;
     private double amount;
     private String paymentDate;
     private String method;
+    private boolean paid;
 
-    public Payment(String name, String email, String phone, String username, String password, int paymentId, double amount, String paymentDate, String method) {
-        super(name, email, phone, username, password);
+    public Payment(int paymentId, String username, String planName, double amount, String method) {
         this.paymentId = paymentId;
+        this.username = username;
+        this.planName = planName;
         this.amount = amount;
-        this.paymentDate = paymentDate;
+        this.paymentDate = LocalDate.now().toString();
         this.method = method;
+        this.paid = true;
     }
 
     public int getPaymentId() {
         return paymentId;
     }
+
+    public String getUsername() {return username;}
+
+    public String getPlanName() {return planName;}
 
     public double getAmount() {
         return amount;
@@ -28,7 +38,5 @@ public class Payment extends Admin {
         return method;
     }
 
-    public boolean hasPaid() {
-        return false;
-    }
+    public boolean hasPaid() {return paid;}
 }

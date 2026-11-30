@@ -6,8 +6,13 @@ public class MembershipPlan1st extends JFrame {
     private JLabel promptLabel;
     private JButton withTrainerButton;
     private JButton withoutTrainerButton;
+    private String username;
 
-    public MembershipPlan1st() {
+    public MembershipPlan1st(){
+        this("Member");
+    }
+    public MembershipPlan1st(String username) {
+        this.username = username;
         setTitle("Membership Plan");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(580, 480);
@@ -28,12 +33,12 @@ public class MembershipPlan1st extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
 
         withTrainerButton.addActionListener(e -> {
-            new MembershipPlan2nd(true).setVisible(true);
+            new MembershipPlan2nd(this.username, true).setVisible(true);
             dispose();
         });
 
         withoutTrainerButton.addActionListener(e -> {
-            new MembershipPlan2nd(false).setVisible(true);
+            new MembershipPlan2nd(this.username, false).setVisible(true);
             dispose();
         });
     }

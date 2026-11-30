@@ -6,7 +6,18 @@ public class PaymentForm extends JFrame{
     private JButton clickToPayButton;
     private JPanel qrCode;
 
+    private String username;
+    private String planDescription;
+    private double totalAmount;
+
     public PaymentForm(){
+        this("Member", "Monthly Pass", 1500.0);
+    }
+    public PaymentForm(String username, String planDescription, double totalAmount){
+        this.username = username;
+        this.planDescription = planDescription;
+        this.totalAmount = totalAmount;
+
         setTitle("Payment");
         setContentPane(panelMain);
         panelMain.setPreferredSize(new Dimension(500, 600));
@@ -18,16 +29,37 @@ public class PaymentForm extends JFrame{
 
         qrCode.setLayout(new BorderLayout());
         qrCode.add(qrLabel, BorderLayout.CENTER);
+
+        clickToPayButton.setText("Click to Pay ₱" + String.format("%.2f", totalAmount));
+
         pack();
         setLocationRelativeTo(null);
 
         clickToPayButton.addActionListener(e -> {
+
+            int paymentId = (int) (System.currentTimeMillis() % 100000);
+            Payment payment = new Payment(
+                    paymentId,
+                    this.username,
+                    this.planDescription,
+                    this.totalAmount,
+                    "GCash / QR"
+            );
+
+            FileHandler.savePayment(payment);
+
+
             JOptionPane.showMessageDialog(
                     this,
-                    "Payment confirmed!",
+                    "Payment confirmed for " + this.username + "!\n" +
+                            "Plan: " + payment.getPlanName() + "\n" +
+                            "Amount Paid: ₱" + String.format("%.2f", payment.getAmount()) + "\n" +
+                            "Receipt #: " + payment.getPaymentId(),
                     "Payment Successful",
                     JOptionPane.INFORMATION_MESSAGE
             );
+
+            // 3. Move to Dashboard
             new Dashboard().setVisible(true);
             dispose();
         });
