@@ -10,6 +10,7 @@ public class AdminProfile1st extends JFrame {
     private JButton jayButton;
     private JButton brentButton;
     private JButton jarnickButton;
+    private JButton backButton;
 
     public AdminProfile1st() {
         // Attach the GUI designer panel to this JFrame!
@@ -44,6 +45,11 @@ public class AdminProfile1st extends JFrame {
                 dispose();
                // JOptionPane.showMessageDialog(mainPanel, "Selected member: Jarnick");
             }
+        });
+
+        backButton.addActionListener(e -> {
+            new AdminProfile().setVisible(true);
+            dispose();
         });
     }
 }

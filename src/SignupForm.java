@@ -10,6 +10,7 @@ public class SignupForm extends JFrame {
     private JPanel panelMain;
     private JButton signUpButton;
     private JTextField emailField;
+    private JButton backButton;
 
     public SignupForm() {
         setTitle("Sign Up");
@@ -62,6 +63,10 @@ public class SignupForm extends JFrame {
                 new ErrorHandler(this).JOptionPaneError(
                         "Unable to create account.");
             }
+        });
+        backButton.addActionListener(e -> {
+            new WelcomePage().setVisible(true);
+            dispose();
         });
     }
 }

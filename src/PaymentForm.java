@@ -5,6 +5,7 @@ public class PaymentForm extends JFrame{
     private JPanel panelMain;
     private JButton clickToPayButton;
     private JPanel qrCode;
+    private JButton backButton;
 
     private String username;
     private String planDescription;
@@ -61,6 +62,15 @@ public class PaymentForm extends JFrame{
 
             // 3. Move to Dashboard
             new Dashboard().setVisible(true);
+            dispose();
+        });
+
+        backButton.addActionListener(e -> {
+            if (this.planDescription.contains("Trainer")) {
+                new ChooseYourTrainer(this.username, this.planDescription, this.totalAmount).setVisible(true);
+            } else {
+                new MembershipPlan2nd(this.username, false).setVisible(true);
+            }
             dispose();
         });
     }

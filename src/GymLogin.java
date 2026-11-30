@@ -7,6 +7,7 @@ public class GymLogin extends JFrame {
     private JPasswordField passwordField;
     private JButton logInButton;
     private JPanel panelMain;
+    private JButton backButton;
 
     public GymLogin() {
         setTitle("Gym Login");
@@ -58,7 +59,7 @@ public class GymLogin extends JFrame {
                             "Membership Required",
                             JOptionPane.INFORMATION_MESSAGE);
 
-                    // Send them to choose a plan, passing their username
+
                     new MembershipPlan1st(username).setVisible(true);
                 }
                 dispose();
@@ -66,6 +67,11 @@ public class GymLogin extends JFrame {
             } else {
                 new ErrorHandler(this).JOptionPaneError("Invalid username or password.");
             }
+        });
+
+        backButton.addActionListener(e -> {
+            new WelcomePage().setVisible(true);
+            dispose();
         });
     }
 }

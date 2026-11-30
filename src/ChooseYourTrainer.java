@@ -12,6 +12,7 @@ public class ChooseYourTrainer extends JFrame{
     private JPanel Trainer1;
     private JPanel Trainer2;
     private JPanel Trainer3;
+    private JButton backButton;
 
     private String username;
     private String planName;
@@ -46,6 +47,11 @@ public class ChooseYourTrainer extends JFrame{
         makeClickable(Trainer1, "Jarvis");
         makeClickable(Trainer2, "Harvey");
         makeClickable(Trainer3, "Papart");
+
+        backButton.addActionListener(e -> {
+            new MembershipPlan2nd(this.username, true).setVisible(true);
+            dispose();
+        });
     }
 
     private void makeClickable(JPanel panel, String trainerName) {
