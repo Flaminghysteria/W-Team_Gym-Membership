@@ -25,5 +25,10 @@ public class AdminProfile extends JFrame{
             new AdminManagePlans().setVisible(true);
             dispose();
         });
+
+        viewPaymentsButton.addActionListener(e -> {
+            new Admin().viewPayments();
+            dispose();
+        });
     }
 }

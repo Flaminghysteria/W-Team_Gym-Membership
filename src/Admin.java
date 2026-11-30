@@ -54,7 +54,9 @@ public class Admin extends User{
 
     }
 
-    public void viewPayments() {
+    // Inside Admin.java
 
+    public void viewPayments() {
+        new ViewPayments().setVisible(true);
     }
 }
