@@ -19,8 +19,8 @@ public class UsersManager {
         try (BufferedReader br = new BufferedReader(new FileReader("users.txt"))) {
             String line;
             while((line = br.readLine()) != null){
-                String[] parts = line.split(" ");
-                if(parts[0].equals(userInput)||parts[1].equals(userInput)||parts[2].equals(userInput)||parts[3].equals(userInput)){
+                String[] parts = line.split("\\|");
+                if(parts.length >= 5 && (parts[0].equals(userInput)||parts[1].equals(userInput)||parts[2].equals(userInput)||parts[3].equals(userInput))){
                     if(parts[4].equals(password)) return true;
                 }
             }

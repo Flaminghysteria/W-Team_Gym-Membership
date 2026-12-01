@@ -43,15 +43,9 @@ public class SignupForm extends JFrame {
                 return;
             }
 
-            if (FileHandler.findUser(name, email, phone, username)) {
-                new ErrorHandler(this).JOptionPaneError(
-                        "Account information already exists.");
-                return;
-            }
+            GymFacade facade = new GymFacade();
 
-            UsersManager manager = new UsersManager();
-
-            if (manager.signup(name, email, phone, username, password)) {
+            if (facade.registerUser(this, name, email, phone, username, password)) {
 
                 JOptionPane.showMessageDialog(this,
                         "Account created successfully!");
