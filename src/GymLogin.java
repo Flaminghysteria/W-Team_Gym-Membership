@@ -29,9 +29,10 @@ public class GymLogin extends JFrame {
                 return;
             }
 
-            if (username.equals("admin")) {
-                Admin admin = new Admin();
-                if (password.equals(admin.getPassword())) {
+            GymFacade facade = new GymFacade();
+
+            if (username.equals(Admin.DEFAULT_USERNAME)) {
+                if (facade.loginAdmin(username, password)) {
                     JOptionPane.showMessageDialog(this, "Welcome, Admin!");
                     new AdminProfile().setVisible(true);
                     dispose();
@@ -43,27 +44,27 @@ public class GymLogin extends JFrame {
                 return;
             }
 
+            if (facade.loginMember(username, password)) {
 
-            UsersManager manager = new UsersManager();
+                UsersManager manager = new UsersManager();
+                if (manager.getUsers() != null) {
+                    for (User user : manager.getUsers()) {
+                        if ((user.getName().equals(username) ||
+                                user.getEmail().equals(username) ||
+                                user.getPhone().equals(username) ||
+                                user.getUsername().equals(username))
+                                && user.getPassword().equals(password)) {
 
-            if (manager.login(username, password)) {
-
-                for (User user : manager.getUsers()) {
-                    if ((user.getName().equals(username) ||
-                            user.getEmail().equals(username) ||
-                            user.getPhone().equals(username) ||
-                            user.getUsername().equals(username))
-                            && user.getPassword().equals(password)) {
-
-                        username = user.getUsername();
-                        break;
+                            username = user.getUsername();
+                            break;
+                        }
                     }
                 }
 
                 JOptionPane.showMessageDialog(this,
                         "Welcome, " + username + "!");
 
-                if (FileHandler.hasUserPaid(username)) {
+                if (facade.hasActivePlan(username)) {
                     new Dashboard(username).setVisible(true);
                 } else {
                     JOptionPane.showMessageDialog(this,
@@ -78,17 +79,6 @@ public class GymLogin extends JFrame {
 
             } else {
                 new ErrorHandler(this).JOptionPaneError("Invalid username or password.");
-            }
-            for (User user : manager.getUsers()) {
-                if ((user.getName().equals(username) ||
-                        user.getEmail().equals(username) ||
-                        user.getPhone().equals(username) ||
-                        user.getUsername().equals(username))
-                        && user.getPassword().equals(password)) {
-
-                    username = user.getUsername();
-                    break;
-                }
             }
         });
 

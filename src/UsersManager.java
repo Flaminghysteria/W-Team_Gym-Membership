@@ -30,6 +30,12 @@ public class UsersManager {
         }
         return false;
     }
+    public boolean loginAdmin(String username, String password) {
+        User admin = UserFactory.createUser("ADMIN", "Admin", "admin@wteamgym.com", "N/A",
+                Admin.DEFAULT_USERNAME, Admin.DEFAULT_PASSWORD);
+        return admin.getUsername().equals(username) && admin.getPassword().equals(password);
+    }
+
     public ArrayList<User> getUsers(){
         return users;
     }

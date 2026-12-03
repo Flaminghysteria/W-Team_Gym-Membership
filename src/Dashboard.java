@@ -1,4 +1,5 @@
 import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
 
 public class Dashboard extends JFrame {
@@ -6,15 +7,23 @@ public class Dashboard extends JFrame {
     private JButton seeMembershipPlanButton;
     private JButton updateProfileButton;
     private JButton logoutButton;
-
     private String username;
 
-    // public Dashboard() {
+    public Dashboard() {
+        this("Member");
+    }
+
     public Dashboard(String username) {
         this.username = username;
 
-        setContentPane(panelMain);
-        setTitle("Dashboard");
+        JButton bookSessionsButton = new JButton("Book / View Sessions");
+        JPanel wrapper = new JPanel(new BorderLayout(0, 10));
+        wrapper.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        wrapper.add(panelMain, BorderLayout.CENTER);
+        wrapper.add(bookSessionsButton, BorderLayout.SOUTH);
+
+        setContentPane(wrapper);
+        setTitle("Dashboard - " + username);
         setSize(500, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -25,19 +34,21 @@ public class Dashboard extends JFrame {
         });
 
         seeMembershipPlanButton.addActionListener(e -> {
-            // new MembershipPlan1st().setVisible(true);
-            new MembershipPlan1st(username).setVisible(true);
+            new MembershipPlan1st(this.username).setVisible(true);
             dispose();
         });
 
-        // Added Update Profile functionality
-        updateProfileButton.addActionListener(e -> {
+        bookSessionsButton.addActionListener(e -> {
+            new MemberSessions(this.username).setVisible(true);
+            dispose();
+        });
 
+        updateProfileButton.addActionListener(e -> {
             ArrayList<User> users = FileHandler.loadUsers();
 
             if (users != null) {
                 for (User user : users) {
-                    if (user.getUsername().equals(username)) {
+                    if (user.getUsername().equals(this.username)) {
                         new UpdateProfile(user).setVisible(true);
                         dispose();
                         return;

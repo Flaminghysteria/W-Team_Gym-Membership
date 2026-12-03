@@ -26,8 +26,14 @@ public class AdminProfile extends JFrame{
             dispose();
         });
 
+        manageSessionsButton.addActionListener(e -> {
+            new AdminManageSessions().setVisible(true);
+            dispose();
+        });
+
         viewPaymentsButton.addActionListener(e -> {
-            new Admin().viewPayments();
+            ((Admin) UserFactory.createUser("ADMIN", "Admin", "admin@wteamgym.com", "N/A",
+                    Admin.DEFAULT_USERNAME, Admin.DEFAULT_PASSWORD)).viewPayments();
             dispose();
         });
     }
