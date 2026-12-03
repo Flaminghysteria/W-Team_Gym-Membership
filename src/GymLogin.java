@@ -29,9 +29,10 @@ public class GymLogin extends JFrame {
                 return;
             }
 
-            if (username.equals("admin")) {
-                Admin admin = new Admin();
-                if (password.equals(admin.getPassword())) {
+            GymFacade facade = new GymFacade();
+
+            if (username.equals(Admin.DEFAULT_USERNAME)) {
+                if (facade.loginAdmin(username, password)) {
                     JOptionPane.showMessageDialog(this, "Welcome, Admin!");
                     new AdminProfile().setVisible(true);
                     dispose();
@@ -43,16 +44,13 @@ public class GymLogin extends JFrame {
                 return;
             }
 
-
-            UsersManager manager = new UsersManager();
-
-            if (manager.login(username, password)) {
+            if (facade.loginMember(username, password)) {
 
                 JOptionPane.showMessageDialog(this,
                         "Welcome, " + username + "!");
 
-                if (FileHandler.hasUserPaid(username)) {
-                    new Dashboard().setVisible(true);
+                if (facade.hasActivePlan(username)) {
+                    new Dashboard(username).setVisible(true);
                 } else {
                     JOptionPane.showMessageDialog(this,
                             "You don't have an active membership yet.\nPlease choose a plan to proceed.",

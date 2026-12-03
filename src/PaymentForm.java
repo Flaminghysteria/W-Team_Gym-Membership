@@ -39,29 +39,24 @@ public class PaymentForm extends JFrame{
         clickToPayButton.addActionListener(e -> {
 
             int paymentId = (int) (System.currentTimeMillis() % 100000);
-            Payment payment = new Payment(
-                    paymentId,
-                    this.username,
-                    this.planDescription,
-                    this.totalAmount,
-                    "GCash / QR"
-            );
-
-            FileHandler.savePayment(payment);
-
+            GymFacade facade = new GymFacade();
+            if (!facade.processMembershipPayment(
+                    this, paymentId, this.username, this.planDescription, this.totalAmount, "GCash / QR")) {
+                return;
+            }
 
             JOptionPane.showMessageDialog(
                     this,
                     "Payment confirmed for " + this.username + "!\n" +
-                            "Plan: " + payment.getPlanName() + "\n" +
-                            "Amount Paid: ₱" + String.format("%.2f", payment.getAmount()) + "\n" +
-                            "Receipt #: " + payment.getPaymentId(),
+                            "Plan: " + this.planDescription + "\n" +
+                            "Amount Paid: ₱" + String.format("%.2f", this.totalAmount) + "\n" +
+                            "Receipt #: " + paymentId,
                     "Payment Successful",
                     JOptionPane.INFORMATION_MESSAGE
             );
 
             // 3. Move to Dashboard
-            new Dashboard().setVisible(true);
+            new Dashboard(this.username).setVisible(true);
             dispose();
         });
 

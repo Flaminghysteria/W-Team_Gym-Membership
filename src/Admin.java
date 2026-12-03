@@ -1,9 +1,11 @@
 import java.util.ArrayList;
 
 public class Admin extends User{
+    public static final String DEFAULT_USERNAME = "admin";
+    public static final String DEFAULT_PASSWORD = "k7#Rp9$vM2@x";
 
     public Admin(){
-        super("Admin,", "admin@wteamgym.com", "N/A", "admin", "k7#Rp9$vM2@x");
+        super("Admin,", "admin@wteamgym.com", "N/A",  DEFAULT_USERNAME, DEFAULT_PASSWORD);
     }
 
     public Admin(String name, String email, String phone, String username, String password) {
@@ -50,11 +52,64 @@ public class Admin extends User{
         }
     }
 
-    public void manageSessions() {
+    public String manageSessions(
+            ArrayList<Session> sessions,
+            String action,
+            int index,
+            String trainerName,
+            String title,
+            String date,
+            String time,
+            int slotLimit
+    ) {
+        if(sessions == null || action == null) return "Invalid session list";
 
+        if(action.equalsIgnoreCase("add")){
+            if(slotLimit <= 0) return "Slot limit must be greater than 0.";
+            for(Session s : sessions){
+                if(s.getTrainerName().equalsIgnoreCase(trainerName) && s.getDate().equalsIgnoreCase(date)
+                    && s.getTime().equalsIgnoreCase(time)){
+                    return trainerName + " already has a session scheduled at that date and time.";
+                }
+            }
+            sessions.add(new Session(trainerName, title, date, time, slotLimit));
+            return null;
+        }
+
+        if (index < 0 || index >= sessions.size()) {
+            return "Please select a valid session.";
+        }
+
+        if (action.equalsIgnoreCase("update")) {
+            if (slotLimit <= 0) return "Slot limit must be greater than 0.";
+            Session s = sessions.get(index);
+            if (slotLimit < s.getBookedCount()) {
+                return "Slot limit cannot be less than currently booked members (" + s.getBookedCount() + ").";
+            }
+            for (int i = 0; i < sessions.size(); i++) {
+                Session other = sessions.get(i);
+                if (i != index
+                        && other.getTrainerName().equalsIgnoreCase(trainerName)
+                        && other.getDate().equalsIgnoreCase(date)
+                        && other.getTime().equalsIgnoreCase(time)) {
+                    return trainerName + " already has another session at that date and time.";
+                }
+            }
+            s.setTrainerName(trainerName);
+            s.setTitle(title);
+            s.setDate(date);
+            s.setTime(time);
+            s.setSlotLimit(slotLimit);
+            return null;
+        }
+
+        if (action.equalsIgnoreCase("remove")) {
+            sessions.remove(index);
+            return null;
+        }
+
+        return "Unknown action.";
     }
-
-    // Inside Admin.java
 
     public void viewPayments() {
         new ViewPayments().setVisible(true);

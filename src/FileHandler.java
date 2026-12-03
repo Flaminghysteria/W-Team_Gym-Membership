@@ -1,5 +1,6 @@
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class FileHandler {
 
@@ -196,5 +197,59 @@ public class FileHandler {
             e.printStackTrace();
         }
         return userPayments;
+    }
+
+    public static void sessionsFileCreator() {
+        File file = new File("sessions.txt");
+        try {
+            if (!file.exists()) file.createNewFile();
+        } catch (IOException e) {
+            new ErrorHandler(null).JOptionPaneError("Could not create sessions.txt: " + e.getMessage());
+        }
+    }
+
+    public static void saveSessions(ArrayList<Session> sessions) {
+        sessionsFileCreator();
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("sessions.txt", false))) {
+            for (Session s : sessions) {
+                bw.write(
+                        s.getTrainerName() + "|" +
+                                s.getTitle() + "|" +
+                                s.getDate() + "|" +
+                                s.getTime() + "|" +
+                                s.getSlotLimit() + "|" +
+                                s.getBookedMembersForFile()
+                );
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            new ErrorHandler(null).JOptionPaneError("Error saving sessions: " + e.getMessage());
+        }
+    }
+
+    public static ArrayList<Session> loadSessions() {
+        sessionsFileCreator();
+        ArrayList<Session> sessions = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader("sessions.txt"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.trim().isEmpty()) continue;
+                String[] parts = line.split("\\|");
+                if (parts.length >= 6) {
+                    ArrayList<String> booked = new ArrayList<>();
+                    if (!parts[5].equals("NONE")) {
+                        booked.addAll(Arrays.asList(parts[5].split(",")));
+                    }
+                    sessions.add(new Session(
+                            parts[0], parts[1], parts[2], parts[3],
+                            Integer.parseInt(parts[4]),
+                            booked
+                    ));
+                }
+            }
+        } catch (IOException | NumberFormatException e) {
+            new ErrorHandler(null).JOptionPaneError("Error loading sessions: " + e.getMessage());
+        }
+        return sessions;
     }
 }
