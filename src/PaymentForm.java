@@ -61,7 +61,7 @@ public class PaymentForm extends JFrame{
             );
 
             // 3. Move to Dashboard
-            new Dashboard().setVisible(true);
+            new Dashboard(this.username).setVisible(true);
             dispose();
         });
 

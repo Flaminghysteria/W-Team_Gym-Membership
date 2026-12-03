@@ -81,13 +81,23 @@ public class TrainerProfile extends JFrame {
 
         else if (name.equals("Harvey")) {
             return "<html><div style='text-align: center;'>" +
-                    "Harvey's trainer biography goes here." +
+                    "Hi! I'm Harvey, a passionate fitness trainer.<br>" +
+                    "I specialize in muscle development and<br>" +
+                    "resistance training.<br><br>" +
+                    "My goal is to help you build strength,<br>" +
+                    "improve your technique, and reach your full potential.<br>" +
+                    "Let's work together to become stronger!" +
                     "</div></html>";
         }
 
         else if (name.equals("Papart")) {
             return "<html><div style='text-align: center;'>" +
-                    "Papart's trainer biography goes here." +
+                    "Hi! I'm Papart, a dedicated fitness trainer.<br>" +
+                    "I specialize in functional fitness and<br>" +
+                    "endurance training.<br><br>" +
+                    "My goal is to help you improve your stamina,<br>" +
+                    "mobility, and overall physical performance.<br>" +
+                    "Let's work together toward a healthier lifestyle!" +
                     "</div></html>";
         }
 

@@ -48,11 +48,23 @@ public class GymLogin extends JFrame {
 
             if (manager.login(username, password)) {
 
+                for (User user : manager.getUsers()) {
+                    if ((user.getName().equals(username) ||
+                            user.getEmail().equals(username) ||
+                            user.getPhone().equals(username) ||
+                            user.getUsername().equals(username))
+                            && user.getPassword().equals(password)) {
+
+                        username = user.getUsername();
+                        break;
+                    }
+                }
+
                 JOptionPane.showMessageDialog(this,
                         "Welcome, " + username + "!");
 
                 if (FileHandler.hasUserPaid(username)) {
-                    new Dashboard().setVisible(true);
+                    new Dashboard(username).setVisible(true);
                 } else {
                     JOptionPane.showMessageDialog(this,
                             "You don't have an active membership yet.\nPlease choose a plan to proceed.",
@@ -66,6 +78,17 @@ public class GymLogin extends JFrame {
 
             } else {
                 new ErrorHandler(this).JOptionPaneError("Invalid username or password.");
+            }
+            for (User user : manager.getUsers()) {
+                if ((user.getName().equals(username) ||
+                        user.getEmail().equals(username) ||
+                        user.getPhone().equals(username) ||
+                        user.getUsername().equals(username))
+                        && user.getPassword().equals(password)) {
+
+                    username = user.getUsername();
+                    break;
+                }
             }
         });
 

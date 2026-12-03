@@ -56,6 +56,63 @@ public class FileHandler {
         return false;
     }
 
+    //bago nako gi add
+    public static boolean updateUser(User updatedUser) {
+        ArrayList<String> lines = new ArrayList<>();
+        boolean found = false;
+
+        try (BufferedReader br = new BufferedReader(new FileReader(fileCreator()))) {
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\|", -1);
+
+                if (parts.length == 5) {
+                    if (parts[3].equals(updatedUser.getUsername())) {
+
+                        if (found) {
+                            return false;
+                        }
+
+                        line = updatedUser.getName() + "|" +
+                                updatedUser.getEmail() + "|" +
+                                updatedUser.getPhone() + "|" +
+                                updatedUser.getUsername() + "|" +
+                                updatedUser.getPassword();
+
+                        found = true;
+
+                    } else if (parts[0].equals(updatedUser.getName()) ||
+                            parts[1].equals(updatedUser.getEmail()) ||
+                            parts[2].equals(updatedUser.getPhone())) {
+                        return false;
+                    }
+                }
+
+                lines.add(line);
+            }
+
+        } catch (IOException e) {
+            return false;
+        }
+
+        if (!found) {
+            return false;
+        }
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileCreator()))) {
+            for (String line : lines) {
+                bw.write(line);
+                bw.newLine();
+            }
+
+        } catch (IOException e) {
+            return false;
+        }
+
+        return true;
+    }
+
     public static boolean removeUser(User user){
         if(!findUser(user.getName(),user.getEmail(),user.getPhone(),user.getUsername())){
             new ErrorHandler(null).JOptionPaneError("Account does not exist.");
