@@ -36,6 +36,15 @@ public class UsersManager {
         return admin.getUsername().equals(username) && admin.getPassword().equals(password);
     }
 
+    public Member promoteToMember(String username, boolean hasTrainer) {
+        for (User user : users) {
+            if (user.getUsername().equalsIgnoreCase(username)) {
+                return UserToMemberAdapter.toMember(user, hasTrainer);
+            }
+        }
+        return null;
+    }
+
     public ArrayList<User> getUsers(){
         return users;
     }
