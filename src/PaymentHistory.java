@@ -7,6 +7,7 @@ public class PaymentHistory extends JFrame {
     private JLabel titleLabel;
     private JLabel payment1;
     private JLabel payment2;
+    private JButton backButton;
 
     public PaymentHistory(String memberName, String firstPayment, String secondPayment) {
 
@@ -31,6 +32,11 @@ public class PaymentHistory extends JFrame {
         if (payment2 != null && secondPayment != null) {
             payment2.setText(secondPayment);
         }
+
+        backButton.addActionListener(e -> {
+            new AdminProfile1st().setVisible(true);
+            dispose();
+        });
     }
 
     public JPanel getHistoryPanel() {

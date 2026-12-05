@@ -6,6 +6,7 @@ public class MemberDetails extends JFrame {
     private JTextField quarterlyPlanWTrainerTextField;
     private JTextField dueDateField;
     private JButton viewPaymentHistoryButton;
+    private JButton backButton;
 
     public MemberDetails(String memberName, String plan, String dueDate) {
 
@@ -32,6 +33,10 @@ public class MemberDetails extends JFrame {
                 dispose();
             });
         }
+        backButton.addActionListener(e -> {
+            new AdminProfile1st().setVisible(true);
+            dispose();
+        });
 
     }
 
