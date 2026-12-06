@@ -30,8 +30,6 @@ public class UserFactory {
                 return new Admin(name, email, phone, username, password);
             case "MEMBER":
                 return new Member(name, email, phone, username, password, hasTrainer);
-            case "TRAINER":
-                return new Trainer(name, email, phone, username, password);
             case "USER":
                 return new User(name, email, phone, username, password);
             default:
